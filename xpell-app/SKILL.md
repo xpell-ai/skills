@@ -1,8 +1,8 @@
 ---
 name: Xpell App Composition Contract
 id: xpell-app
-version: 1.1.0
-updated: 2026-02-26
+version: 1.2.0
+updated: 2026-11-30
 description: >
   Composition-level skill for generating complete Xpell 2 applications.
   Produces deterministic full-stack app structure (client + server)
@@ -35,27 +35,24 @@ Use this skill when generating:
 
 # Architecture Contract
 
-Generated applications MUST follow this structure:
+Review candidate: application structure v1.0. Applies to new standalone applications, not existing applications, library packages or Visual Xpell app-starter assets. Do not migrate existing projects implicitly.
 
     project-root/
-      client/
-        src/
-        index.html
-        package.json
-      server/
-        src/
-        package.json
-      shared/ (optional)
+      server/       # XNode instance and explicit composition
+      client/       # XMV Viewer host
+      plugins/      # reusable application capabilities
+      docs/         # project-owned documentation
+      AGENTS.md
+      README.md
 
-Rules:
-
--   No monolithic structure
--   No mixing server and client code
--   No external UI frameworks (React, Vue, Next, etc.)
--   No Express-based custom APIs unless explicitly requested
--   Server must use @xpell/node
--   Client must use @xpell/ui
--   Single source of truth via `_x.execute()`
+- All four directories must be tracked; a short purpose README may represent an empty directory.
+- Preserve existing LICENSE/README. Root manifests, lockfiles, build configuration and ignore files are allowed as needed; no root implementation files.
+- Additional root source directories require explicit approval. Ignore generated build/cache/dependency directories as appropriate.
+- Plugins live under plugins/<id>/; server/, client/, xvm/ are optional as needed. Keep product behavior and XVM resources in their owning plugin; use explicit composition and the verified host contract. No mandatory plugin manifest or dynamic discovery. For Agent plugins use xagent-plugin when applicable.
+- No mixing server and client code; no external UI frameworks or custom Express APIs unless explicitly requested. Server uses @xpell/node; client uses the verified XMV Viewer and @xpell/ui contracts.
+- Verify actual APIs, dependencies, license compatibility and Git root before edits. Separate server/client manifests and pnpm workspace are a pilot proposal, not a universal requirement. Do not invent entrypoints or modify parent workspace without approval.
+- AGENTS.md states layout, scope, relevant Skills, verified commands and stop conditions; never embed private policy, credentials or private URLs in public repositories.
+- Do not add unrelated frameworks, databases, auth, provider integrations or deployment. Preserve existing edits and stop on unresolved contract choices.
 
 ------------------------------------------------------------------------
 
@@ -105,7 +102,10 @@ Client MUST:
 
 ------------------------------------------------------------------------
 
-# Example App Expectations
+# Bootstrap and Example App Expectations
+
+An explicitly requested structure-only scaffold is valid and must be labeled non-runnable. A runnable bootstrap must verify actual XNode startup, XMV Viewer loading and a minimal authorized Wormholes REQ/RES. Use current public contracts; agent composition is opt-in and must not trigger paid providers. Report exact versions, commands, evidence and gaps. Do not claim automatic Skill installation or loading.
+
 
 When generating an example app, it MUST include:
 
@@ -141,4 +141,4 @@ When asked to generate a full app, output:
 5.  Run instructions
 6.  Minimal README.md
 
-No incomplete scaffolding. No pseudo-code. No conceptual-only output.
+For full-app requests, no incomplete scaffolding or pseudo-code. For an explicitly scoped structure-only bootstrap, do not expand into runtime implementation. Use a review branch and report changed paths and unresolved decisions. A deterministic generator is a separate future deliverable.
