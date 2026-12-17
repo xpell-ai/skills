@@ -1,6 +1,6 @@
 ---
 name: xagent-plugin
-description: Create or extend application-local Xpell Agent Plugins under plugins/*, including AgentCapability contributions, protected ServerXVM system apps/entities, and model-safe application context. Use for products such as Pulse or Gator built on the current xpell-agent Starter; do not use for @xpell/agent runtime or provider-Channel changes.
+description: Build Starter application-local plugins or independent optional XAgent ADK packages, including host adapters, XUI panels, capabilities and protected system apps.
 ---
 
 # XAgent Plugin
@@ -8,6 +8,15 @@ description: Create or extend application-local Xpell Agent Plugins under plugin
 Use this skill with `$xagent` and `$xpell-contract`. Treat the current
 `xpell-agent` source and tests as authoritative for application-local plugin
 APIs; do not infer fields or infrastructure from this skill.
+
+## Choose the composition boundary
+
+For independent packages such as XChat, read [packaged plugins](references/packaged.md)
+and verify the published ADK version. Follow that path for explicit host
+registration, optional browser composition and consumer packaging.
+
+The remaining sections apply to Starter application-local plugins. Keep
+provider Channels and SDK runtime changes in their owning packages.
 
 ## Placement rule
 
