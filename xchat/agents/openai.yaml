@@ -1,0 +1,4 @@
+interface:
+  display_name: "XChat"
+  short_description: "Integrate and test the XChat panel and adapter"
+  default_prompt: "Use $xchat to qualify a local XChat host with the pnpm workspace package."
