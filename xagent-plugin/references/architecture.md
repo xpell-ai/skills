@@ -1,4 +1,6 @@
-# Agent Plugin V1 architecture
+# Starter application-local plugin architecture
+
+For packaged ADK plugins see [independent packages](packaged.md).
 
 Read this reference when creating a plugin, changing composition/bootstrap,
 deciding code placement, or considering persistence, context, XVM, or client
