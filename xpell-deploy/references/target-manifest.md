@@ -14,7 +14,9 @@ from the respective deployment contract. `ingress` identifies the effective
 binding and access boundary. `store` identifies the environment-owned durable
 data target. `binding_sha256` hashes the application's reviewed, canonical
 non-secret configuration manifest, including effective storage references,
-network, credential references, launch switches, resource bounds and policy.
+network, credential references, launch switches, resource bounds and policy. For browser-accessible Stage,
+bind the exact HTTPS origin, edge authentication policy and audience, private
+transport and fallback identity. See [the browser access contract](stage-browser-access.md).
 The owning application specifies normalization and how to verify resolved
 identities. Hashes bind provenance and are insufficient for isolation evidence.
 

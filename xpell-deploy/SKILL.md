@@ -12,6 +12,7 @@ Read the owning application's deployment contract and current release record. Fo
 - Require the operator to name Stage or Production. Resolve its approved identity/configuration manifest and current scope through the owning application and private inventory. A Stage approval grants no Production action. Require separate explicit Production approval before a Production change or protected data operation.
 - Compare the approved manifest and independently observed plan with the [target manifest check](references/target-manifest.md). Bind the exact action, instance, workload, ingress, storage identity, effective configuration and artifact. Reject a wrong target, missing scope or data target outside the approval. Recheck the target and health immediately before any change.
 - Stage uses its own workload, private ingress, store, settings, credentials and finite resource limits. Keep external dispatch disabled. Test isolation and unauthorized access using synthetic fixtures, including rejection of cross-environment data or credentials. On a shared host, verify peer-service health and headroom first and after the change.
+- For an approved browser hostname, use the [authenticated Stage browser access contract](references/stage-browser-access.md). Verify the edge, the private origin, and the application session independently.
 
 ## Establish the release
 
