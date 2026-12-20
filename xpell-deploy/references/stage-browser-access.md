@@ -34,7 +34,8 @@ operator path available through rollout and rollback.
    fallback and peer health. Once the private route and access policy pass,
    enable the specific hostname and verify the effective HTTPS binding.
 5. Exercise an unauthorized clean browser session, an authorized browser
-   session, native sign-in and a synthetic application read. Verify foreign
+   session, native sign-in, a synthetic application read, and a successful
+   WebSocket upgrade through the deployed edge. Verify foreign
    origins and unauthorized application API or WebSocket requests fail at
    their intended boundary. Confirm Production and peers through their
    independent paths. Record which checks ran at the edge, origin, and
@@ -46,3 +47,8 @@ route and keep access enforcement in place while cached DNS could still
 reach it. Disconnect the scoped connector and relay, then verify fallback,
 peer health, and the absence of a public origin path. Preserve the Stage
 artifact, state and private credentials in the approved custody.
+
+For Cloudflare Tunnel with a Unix origin, qualify the connector transport
+against a real browser upgrade. Cloudflare records a case where an
+HTTP/2 connector returns 502 for that upgrade and recommends testing
+QUIC for this path. [Cloudflare Tunnel issue #560](https://github.com/cloudflare/cloudflared/issues/560)
