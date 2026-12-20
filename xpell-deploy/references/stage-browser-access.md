@@ -93,3 +93,20 @@ shared login settings outside the Stage activation unless separately scoped.
 Record which browser and provider checks were real, which used fixtures, and
 whether the live release is pending an account, role or interactive identity
 check. Verify the Stage-only rollback and the operator fallback.
+
+## Stage administration
+
+Enable Stage administration only under an owner decision naming the
+approved operations and Stage identity. Inventory the released console
+and bind the exact Stage profile to the audited native Google role.
+Qualify the controls and server operations together. Every allowed
+operation needs its native account, role, confirmation and audit
+requirements. Verify denied access using an ordinary account, a foreign
+workspace and the operator fallback path.
+
+Use disposable accounts, projects, metadata and credit balances for
+qualification. Keep provider dispatch and payment operations disabled.
+Record unavailable backend capabilities in the release evidence and keep
+their controls unavailable. Include the exact Stage role, real browser
+actions, private IAP, physical storage reserve, single-writer cutover,
+verified predecessor checkpoint and rollback result in the handoff.
