@@ -67,8 +67,11 @@ For approved Google-first onboarding, scope native registration to the
 authorized verified identity. Reconcile retries by the verified provider
 subject and deny collisions with existing accounts. Exercise the ordinary
 signup and sign-in paths on disposable storage and verify them after restart.
-Keep the explicit linking and password recovery workflows where those
-existing identities use them.
+On the same browser tab, exercise an expired Google prompt and an interrupted
+Wormholes connection. Confirm a fresh user action starts a new challenge
+after reconnection and that stale credentials stay invalid. Keep the explicit
+linking and password recovery workflows where those existing identities use
+them.
 
 Assign an approved administrative role through the application's audited
 operator workflow after verified registration. Bind the grant to the exact
