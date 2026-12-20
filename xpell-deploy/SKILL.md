@@ -18,6 +18,7 @@ Read the owning application's deployment contract and current release record. Fo
 
 - Identify the intended production or test mode. Inspect the exact entrypoint, command, profile, and precedence of flags and environment. A provider-disarmed fixture can qualify startup safely. Ordinary release parity needs its own evidence for the supported provider and admission configuration.
 - Record source commit and tree, dependency locks or sealed inputs, build recipe, image platform, OCI manifest and config digests, and archive checksum when using an archive. Verify the seal before import and the resolved image identity on the target before use. Reuse an already sealed, verified image when the approved change affects only deployment metadata.
+- On a bounded appliance, rehearse peak image import usage with the rollback image retained. A thin OCI archive can reuse layers already in the target engine. Verify the size and digest of every omitted blob in that engine, then check the candidate manifest and verify binary rollback on the bounded fixture.
 - Compare effective predecessor and candidate settings for store, network, ingress, identity, security options, resources, restart policy, and supported app mode. Prefer the owning release spec. Separate deliberate overrides from values the engine populated at runtime. Keep credentials in existing custody and record setting names and parity results.
 
 ## Qualify the create and cutover path
