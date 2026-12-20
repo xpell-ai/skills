@@ -110,3 +110,10 @@ Record unavailable backend capabilities in the release evidence and keep
 their controls unavailable. Include the exact Stage role, real browser
 actions, private IAP, physical storage reserve, single-writer cutover,
 verified predecessor checkpoint and rollback result in the handoff.
+
+Rehearse rollback after representative administrative writes as well as
+before the cutover. Verify account ownership and workspace references on
+restart and from the checkpoint. If the predecessor cannot admit the
+new state, qualify the same artifact with administration disabled as
+the post-write rollback. Record which profile and artifact preserve
+committed records in each case.
