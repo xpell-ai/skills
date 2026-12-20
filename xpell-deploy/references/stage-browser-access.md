@@ -56,19 +56,33 @@ QUIC for this path. [Cloudflare Tunnel issue #560](https://github.com/cloudflare
 ## Stage sign-in and onboarding
 
 Check the authorized identity and least-privilege role at both the edge and in
-the application. Read back the current named account and role on the Stage
-store before retrying a failed registration. When self-service signup is
-disabled, use the application's supported provisioning workflow and show an
-actionable registration policy in the Console. Exercise retries against a
-disposable store and verify account counts through the native lifecycle.
+the application. After a failed registration, read back the named account and
+the committed signup operation on the intended Stage store before retrying.
+Preserve existing identities and project data. Apply the application's supported
+provisioning workflow when Stage registration is disabled.
 
 Qualify native federated sign-in separately from edge sign-in. Use a
 Stage-specific OAuth web client pinned to the exact authorized HTTPS origin.
-Verify that the same existing Stage account and role survive password
-reauthentication, explicit linking, federated sign-in and restart. Exercise
-denial for an unlinked identity and preserve native password fallback. Keep
-identity-provider authentication connectivity scoped to the required service
-with external application dispatch disabled.
+For approved Google-first onboarding, scope native registration to the
+authorized verified identity. Reconcile retries by the verified provider
+subject and deny collisions with existing accounts. Exercise the ordinary
+signup and sign-in paths on disposable storage and verify them after restart.
+Keep the explicit linking and password recovery workflows where those
+existing identities use them.
+
+Assign an approved administrative role through the application's audited
+operator workflow after verified registration. Bind the grant to the exact
+Stage store, account, provider identity and owner approval. Verify that
+signup provides ordinary account authority, that browser and unauthorized
+operator attempts cannot grant the role, and that a fresh sign-in after the
+grant receives the effective role. Confirm the resulting browser permissions
+and preserve Stage dispatch restrictions.
+
+Have the named user complete live federated consent in the approved browser.
+Read back the actual Stage identity before preparing any separate grant.
+Verify the Stage-only rollback and record the checkpoint and exact release
+used during deployment. Scope identity-provider authentication connectivity
+to its required service while the application remains isolated.
 
 If a dedicated Stage edge application also offers federated sign-in, verify
 its allowed identity policy and a recovery method independently. Keep
