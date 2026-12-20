@@ -52,3 +52,27 @@ For Cloudflare Tunnel with a Unix origin, qualify the connector transport
 against a real browser upgrade. Cloudflare records a case where an
 HTTP/2 connector returns 502 for that upgrade and recommends testing
 QUIC for this path. [Cloudflare Tunnel issue #560](https://github.com/cloudflare/cloudflared/issues/560)
+
+## Stage sign-in and onboarding
+
+Check the authorized identity and least-privilege role at both the edge and in
+the application. Read back the current named account and role on the Stage
+store before retrying a failed registration. When self-service signup is
+disabled, use the application's supported provisioning workflow and show an
+actionable registration policy in the Console. Exercise retries against a
+disposable store and verify account counts through the native lifecycle.
+
+Qualify native federated sign-in separately from edge sign-in. Use a
+Stage-specific OAuth web client pinned to the exact authorized HTTPS origin.
+Verify that the same existing Stage account and role survive password
+reauthentication, explicit linking, federated sign-in and restart. Exercise
+denial for an unlinked identity and preserve native password fallback. Keep
+identity-provider authentication connectivity scoped to the required service
+with external application dispatch disabled.
+
+If a dedicated Stage edge application also offers federated sign-in, verify
+its allowed identity policy and a recovery method independently. Keep
+shared login settings outside the Stage activation unless separately scoped.
+Record which browser and provider checks were real, which used fixtures, and
+whether the live release is pending an account, role or interactive identity
+check. Verify the Stage-only rollback and the operator fallback.
