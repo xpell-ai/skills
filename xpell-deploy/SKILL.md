@@ -14,6 +14,13 @@ Read the owning application's deployment contract and current release record. Fo
 - Stage uses its own workload, private ingress, store, settings, credentials and finite resource limits. Keep external dispatch disabled. Test isolation and unauthorized access using synthetic fixtures, including rejection of cross-environment data or credentials. On a shared host, verify peer-service health and headroom first and after the change.
 - For an approved browser hostname, use the [authenticated Stage browser access contract](references/stage-browser-access.md). Verify the edge, the private origin, and the application session independently.
 
+## Expand an existing bounded Stage filesystem
+
+- Check the exact VM, backing disk, filesystem UUID, mount namespace, loop mapping, active store, approved sizes, free-space floors and peer health. Account for retained images, backups, WAL and logs. Preserve the private launch guards and prepare their new exact bounds.
+- Drain ingress, stop the app writer and verify its lock is released. Verify the backend-native checkpoint, retirement state, rollback compatibility and financial history. Use only the supported growth method for that filesystem. Keep the original data path and identity.
+- Verify file length, allocated blocks in bytes, device size and filesystem block count separately after growth. Ext4 resize can leave holes in a preallocated file. Re-reserve missing allocation without truncation or reformatting. Read back again after sync and restart.
+- Recheck current and peak headroom through a WAL switch, checkpoint, native backup and service restart. Verify TLS, one writer, journal continuity, reservations, peer health and private ingress. Record measured bounds and update the private resume procedure. Binary rollback keeps the expanded volume. Never shrink or rewind the active database to undo an application rollout.
+
 ## Establish the release
 
 - Identify the intended production or test mode. Inspect the exact entrypoint, command, profile, and precedence of flags and environment. A provider-disarmed fixture can qualify startup safely. Ordinary release parity needs its own evidence for the supported provider and admission configuration.
