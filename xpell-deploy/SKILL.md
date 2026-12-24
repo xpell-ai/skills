@@ -11,7 +11,7 @@ Read the owning application's deployment contract and current release record. Fo
 
 - Require the operator to name Stage or Production. Resolve its approved identity/configuration manifest and current scope through the owning application and private inventory. A Stage approval grants no Production action. Require separate explicit Production approval before a Production change or protected data operation.
 - Compare the approved manifest and independently observed plan with the [target manifest check](references/target-manifest.md). Bind the exact action, instance, workload, ingress, storage identity, effective configuration and artifact. Reject a wrong target, missing scope or data target outside the approval. Recheck the target and health immediately before any change.
-- Stage uses its own workload, private ingress, store, settings, credentials and finite resource limits. Keep external dispatch disabled. Test isolation and unauthorized access using synthetic fixtures, including rejection of cross-environment data or credentials. On a shared host, verify peer-service health and headroom first and after the change.
+- Stage uses its own workload, private ingress, store, settings, credentials and finite resource limits. Disable external dispatch unless an owner-approved bounded Stage policy applies. Test isolation and unauthorized access using synthetic fixtures, including rejection of cross-environment data or credentials. On a shared host, verify peer-service health and headroom first and after the change.
 - For an approved browser hostname, use the [authenticated Stage browser access contract](references/stage-browser-access.md). Verify the edge, the private origin, and the application session independently.
 
 ## Establish the release
@@ -25,7 +25,14 @@ Read the owning application's deployment contract and current release record. Fo
 
 - Rehearse the exact create specification with the exact image and equivalent isolated topology. Use disposable stores and synthetic providers where needed. Capture the original sanitized error, demonstrate the narrow correction, and verify that the resulting effective settings and readiness match expectations. A container joining a proxy container's network namespace inherits its hostname. Replaying the inspected hostname as an explicit override can cause Docker to reject the create request. See the [synthetic Docker example](references/docker-create-example.md).
 - When the approved contract supports a stopped pre-create, verify it on the target before drain. Confirm the candidate is stopped, the original sole writer is still active, and host bindings match the approved spec. A successful create proves configuration acceptance. Boot and state compatibility require separate evidence.
+- Before draining a database-backed service, verify a fresh TLS session from the candidate and retained rollback settings. Check certificate validity and whether the native restore or writer records pin transport trust. Qualify the supported renewal path before cutting over a pinned store.
 - Verify who authorized the target, exact artifact and action, operator, attended window, stop conditions, and rollback. A scoped conditional GO can cover a cutover after its named checks pass. Resolve any new material mismatch or unmet prerequisite before mutating live service. Treat protected recovery and paid provider tests as separate authorizations.
+
+## Verify a standing Stage provider policy
+
+- Bind the precise authorized provider, model, Stage identity roster, credentials, spend ceilings, reset timezone, actual attempt cap, and concurrency. Verify that pre-dispatch enforcement is durable, atomic and shared across keys and provider paths. Cloud spend alerts are supplemental. Keep direct diagnostics disabled when they cannot use the same guard.
+- Before a cutover, preserve the provider policy's durable state, unresolved holds and stop audit independently of any application checkpoint that does not include them. Verify the original state, journal identity, projected storage bounds and rollback treatment. Qualify restart, calendar or clock changes, identity revocation and emergency stop on synthetic fixtures.
+- After deployment, read the effective policy through its authorized Stage path. Confirm aggregate usage, reservations, remaining amounts, attempt limit, next resets and stop state. Record the exact readback and any authorized minimal provider check separately from fixture evidence. Keep dispatch disarmed on any mismatch or unresolved provider outcome.
 
 ## Transition or roll back
 
