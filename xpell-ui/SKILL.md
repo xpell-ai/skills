@@ -128,4 +128,4 @@ For the loopback example, the mounted host serves plain HTTP. Match the deployed
 }
 ```
 
-Bind data using the component's supported binding fields. For a text label, declare `_data_source` and an explicit `_on_data` nano-command such as `set-text-from-data`. For a flow button, use `_flow` with `_flow_event: "click"` and the [flow manager integration](../xflow-manager/SKILL.md).
+When writing to XData, pass a stable source with `_xd.set(key, value, { source: "component-id" })`. Bind data using the component's supported binding fields. For a text label, declare `_data_source` and an explicit `_on_data` nano-command such as `set-text-from-data`. For a flow button, use `_flow` with `_flow_event: "click"` and the [flow manager integration](../xflow-manager/SKILL.md).

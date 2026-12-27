@@ -226,4 +226,4 @@ await node.start({
 // Await node.stop() on shutdown.
 ```
 
-The example supplies a disposable work folder and synthetic module. Native XWebServer owns the listeners, Wormholes, and their cleanup. Configure the owning authentication policy before external exposure. The production profile requires configured XAuth credentials. Use tested route contributions and explicit cleanup when integrating with an existing host.
+The example supplies a disposable work folder and synthetic module. For a separately bootstrapped static Viewer, open its explicit HTML path such as `/index.html`. The built-in `/` route in 2.2.0 resolves the configured default XVM app and can return 503 when that app is unavailable. Native XWebServer owns the listeners, Wormholes, and their cleanup. Configure the owning authentication policy before external exposure. The production profile requires configured XAuth credentials. Use tested route contributions and explicit cleanup when integrating with an existing host.

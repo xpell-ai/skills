@@ -27,7 +27,7 @@ NODE_ENV=development npm start
 
 The check starts and stops a native XNode/XWebServer on an ephemeral loopback port. It verifies the Viewer asset, REST and WebSocket HELLO, correlated REQ/RES, ServerXVM app loading, and anonymous denial of an admin operation. The illustrative greeting is deliberately public to this local fixture. Review admission and configured XAuth before using an externally reachable profile.
 
-Open the URL printed by `npm start`. Verify the native pong and “Bound from XData” on the home view, then click **Open details** and verify **Xpell details**. Use Ctrl-C to stop the host. The [server composition](server/viewer.mts) registers the [shared XModule](plugins/welcome/welcome.mts) in XNode's `_modules`. The [client](client/main.mts) uses the public XMV Viewer, registers the same shared module in the browser with `loadModuleAsync`, and compares local and native Wormholes replies. The [view](plugins/welcome/xvm/quickstart/views/home.json) declares navigation and data binding as JSON.
+Open the `/index.html` URL printed by `npm start`. This fixture uses an explicit Viewer entry; the native `/` route expects a configured default XVM app. Verify the native pong and “Bound from XData” on the home view, then click **Open details** and verify **Xpell details**. Use Ctrl-C to stop the host. The [server composition](server/viewer.mts) registers the [shared XModule](plugins/welcome/welcome.mts) in XNode's `_modules`. The [client](client/main.mts) uses the public XMV Viewer, registers the same shared module in the browser with `loadModuleAsync`, and compares local and native Wormholes replies. The [view](plugins/welcome/xvm/quickstart/views/home.json) declares navigation and data binding as JSON.
 
 ## Starter and storage checks
 
