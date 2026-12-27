@@ -28,8 +28,8 @@ Use the owning repository's AGENTS.md and public package APIs to choose the smal
 
 ## Discovery and compatibility
 
-Use the folder name as the canonical skill ID. Skills live under a [supported Codex skill root](https://learn.chatgpt.com/docs/build-skills). Install the full selected directory from a reviewed revision and retain sibling access where the workflow depends on it. Avoid duplicate copies. Check the actual loader/picker, then record which file the executor opened. Preserve dirty working copies until a reviewed migration accounts for their differences.
+Use the folder name as the canonical skill ID. The [installation guide](INSTALLATION.md) keeps sibling skills, the catalog, and examples at one pinned revision for both full and selected installs. Check the actual loader and record which files the executor opened.
 
 Folders and runtime command IDs remain stable. Update Issue or AGENTS references that used an old display title to the corresponding folder ID. Use `xflow-manager` in place of the old metadata ID `xpell-flow-manager`, `xpell-vibe` in place of `xpell-xvibe`, and `xpell-xvm` when `server-xvm` was used as a skill reference. The runtime module retains `server-xvm`. For an old `wormholes` skill reference use `xpell-node` and, for a browser client, `xpell-ui`. For former local skill-path references, use the actual discovery location and canonical IDs.
 
-Former frontmatter `requires` entries are navigation links in the skill body. Read the relevant links explicitly when needed. Path-based settings continue to refer to the same files. Update name-based selectors after checking the actual loader, and preserve intended enabled/disabled state. The Vibe Starter skills remain pinned to their project scope.
+Former frontmatter `requires` entries are navigation links in the skill body. Read the relevant links explicitly when needed. A canonical ID rename keeps the folder path within an existing checkout. A topology change can change the loader's reported path. Update affected path and name selectors after checking the loader and preserve intended enabled/disabled state. The Vibe Starter skills remain pinned to their project scope.

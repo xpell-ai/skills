@@ -10,6 +10,8 @@ If your local skills folder is itself a checkout of this repository, add/update 
 
 ## Installation for each developer
 
+The standalone installer below applies to `aime-collaboration`, whose bundled references stay inside its directory. For Xpell engineering skills that link to siblings and examples, use the root installation guide in the full Skills repository at the same reviewed revision.
+
 Use the bundled installer in Codex (select the PR branch for review):
 
 ```text
