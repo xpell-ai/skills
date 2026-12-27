@@ -1,20 +1,21 @@
 ---
-name: Xpell XDB Contract
-id: xpell-xdb
-version: 1.1.0
-updated: 2026-05-11
+name: xpell-xdb
 description: XDB entity, persistence, indexing, storage bootstrap, and identity rules for deterministic Xpell apps and agents.
-requires:
-  - xpell-contract
-  - xpell-node
+metadata:
+  version: "1.1.0"
+  source_updated: "2026-05-11"
 ---
+
 # Prime directive (MANDATORY)
+
+Related skills: [xpell-contract](../xpell-contract/SKILL.md), [xpell-node](../xpell-node/SKILL.md).
+
 Apply this skill as a strict contract. Do not infer missing state.
 If entity schema, storage wiring, indexing behavior, or migration intent is unclear, require the relevant file or explicit instruction before changing persistence behavior.
 ## Key updates
 - `XDBEntity` is engine-layer: return raw data, throw native errors, never return `XResponse`.
 - `EntityManager` is module/API-layer: wrap public results with `XResponseOK` / `XResponseError`.
-- XNode owns XDB bootstrap through `XNodeOptions.xdb`.
+- XNode owns XDB bootstrap through `XNodeOptions._xdb`.
 - Use `loadModuleAsync()` for deterministic infrastructure boot.
 - `_id` primary index maps `_id -> _data array position`.
 - Unique indexes map `value -> _id`.
@@ -50,15 +51,17 @@ Recommended result keys:
 - `_updated`
 - `_deleted`
 ## XNode / XDB bootstrap
+
+The [2.2.0 storage check](../examples/npm-2.2.0/README.md#starter-and-storage-checks) verifies an engine-owned filesystem object round trip. For app-scoped business entities use the authorized EntityManager contract. XNet owns its separate store.
 - XNode owns XDB bootstrap for server apps.
-- Hosting apps should configure XDB through `XNodeOptions.xdb`.
+- Hosting apps should configure XDB through `XNodeOptions._xdb`.
 - Default storage is FS under `work/xdb`.
 - Do not manually call `XDB.init()` and `_x.loadModule(XDB)` in app code unless building a custom runtime.
 Example:
 
 await node.start({
-    work_folder: "./work",
-    xdb: {
+    _work_folder: "./work",
+    _xdb: {
         _type: "fs"
     }
 });
@@ -273,7 +276,7 @@ Canonical implementation pattern
 
 1. Define entity schema with business fields and explicit _index metadata.
 2. Let XDBEntity.setScheme() inject _id, _created_at, and _updated_at.
-3. Bootstrap XDB through XNode using XNodeOptions.xdb.
+3. Bootstrap XDB through XNode using XNodeOptions._xdb.
 4. Use loadModuleAsync() for deterministic infrastructure startup.
 5. Register entities through ServerXVM / EntityManager.
 6. Create records with GUID _id, immutable _created_at, and initialized _updated_at.
@@ -289,4 +292,3 @@ Compatibility notes
 * Preserve deterministic XDB identity and persistence rules over product-specific convenience.
 * Preserve adapter-driven persistence over XData mirroring.
 * Prefer explicit migrations over hidden repair.
-

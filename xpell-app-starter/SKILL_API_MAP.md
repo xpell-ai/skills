@@ -1,13 +1,12 @@
 # Xpell App Starter API Map (Code-Derived)
 
 ## Skill files
-- Skill directory: `/Users/tamirfridman/.codex/skills/xpell-app-starter`
 - Main contract: `SKILL.md`
 - API map: `SKILL_API_MAP.md`
 - Review checklist: `SKILL_CHECKLIST.md`
 
 ## Starter source
-- Starter root inspected: `/Users/tamirfridman/Documents/projects/xpell.ai/xpell-vibe-starter/server/system-xapps/app-starters`
+- Historical workspace Starter root inspected: `xpell-vibe-starter/server/system-xapps/app-starters`
 - Empty starter:
   - `Empty/app.json`
   - `Empty/views/main.json`
@@ -18,6 +17,8 @@
   - `dashboard/assets/logo.svg`
   - `dashboard/assets/empty-state.svg`
   - `dashboard/assets/placeholder-record.svg`
+
+SDK 2.2.0 ships `dashboard` in `@xpell/node/system-xapps/app-starters`. The historical Empty starter was a separate source fixture.
 
 ## Starter manifest schema
 Starter metadata source:
@@ -68,7 +69,7 @@ Dashboard `_adaptation_targets` fields:
 
 ## Starter server module
 Source path:
-- `/Users/tamirfridman/Documents/projects/xpell.ai/xpell-vibe-starter/server/src/modules/Starter/StarterModule.ts`
+- `xpell-vibe-starter/server/src/modules/Starter/StarterModule.ts`
 
 Exports:
 - `StarterMetadata`
@@ -123,7 +124,7 @@ Validation/error codes observed:
 
 ## XVibe starter creation copy path
 Source path:
-- `/Users/tamirfridman/Documents/projects/xpell.ai/packages/xvibe/src/XVIBE/XVibeModule.ts`
+- `packages/xvibe/src/XVIBE/XVibeModule.ts`
 
 Relevant symbols/sections:
 - `STARTER_PUBLIC_FOLDERS`
@@ -140,7 +141,7 @@ Module command:
 - op: `create_app_from_starter`
 
 Behavior:
-- resolves starter root from `server-xvm._system_xapps_path`, falling back to package `system-xapps/app-starters`;
+- resolves starter root from `server-xvm._system_xapps_path`, falling back to the XVibe package root in 2.2.0. The release copy operation succeeds with the explicit installed Node system-app root; see the [lookup notes](../examples/npm-2.2.0/README.md#dashboard-default-lookup);
 - copies runtime files to XVM app storage;
 - copies `style` and `assets` into public app storage;
 - rewrites public references only, not the full placeholder set used by `StarterModule`;
@@ -149,7 +150,7 @@ Behavior:
 
 ## XVibe starter adaptation
 Source path:
-- `/Users/tamirfridman/Documents/projects/xpell.ai/packages/xvibe/src/XVIBE/Starter/StarterAdaptation.ts`
+- `packages/xvibe/src/XVIBE/Starter/StarterAdaptation.ts`
 
 Exports:
 - `XVibeStarterAdaptationStrategy`
@@ -244,9 +245,9 @@ Failure codes:
 
 ## XVibe processor and guide integration
 Source paths:
-- `/Users/tamirfridman/Documents/projects/xpell.ai/packages/xvibe/src/XVIBE/Processors/StarterAdaptationProcessor.ts`
-- `/Users/tamirfridman/Documents/projects/xpell.ai/packages/xvibe/src/XVIBE/Guide/GuideRecommendationEngine.ts`
-- `/Users/tamirfridman/Documents/projects/xpell.ai/packages/xvibe/src/XVIBE/Runtime/RuntimeContextManager.ts`
+- `packages/xvibe/src/XVIBE/Processors/StarterAdaptationProcessor.ts`
+- `packages/xvibe/src/XVIBE/Guide/GuideRecommendationEngine.ts`
+- `packages/xvibe/src/XVIBE/Runtime/RuntimeContextManager.ts`
 
 Relevant behavior:
 - Guide recommendation type: `starter-adaptation`
@@ -259,7 +260,7 @@ Relevant behavior:
 
 ## Atomic adaptation execution
 Source path:
-- `/Users/tamirfridman/Documents/projects/xpell.ai/packages/xvibe/src/XVIBE/XVibeModule.ts`
+- `packages/xvibe/src/XVIBE/XVibeModule.ts`
 
 Relevant methods:
 - `rebuild_starter_adaptation_mutation_plan_for_execution(input)`
@@ -284,7 +285,7 @@ Runtime signal after successful commit:
 
 ## ServerXVM view starter note
 Source path:
-- `/Users/tamirfridman/Documents/projects/xpell.ai/packages/xnode/src/XVM/ServerXVMModule.ts`
+- `packages/xnode/src/XVM/ServerXVMModule.ts`
 
 Relevant methods:
 - `resolve_view_starter_candidate(...)`
@@ -334,9 +335,9 @@ Canonical image assertions:
 - `dashboard-settings-card._image.src === "assets/placeholder-record.svg"` before copy
 
 ## Test locations
-- Starter contract tests: `/Users/tamirfridman/Documents/projects/xpell.ai/xpell-vibe-starter/server/src/test-starter-contract.ts`
-- XVibe tests: `/Users/tamirfridman/Documents/projects/xpell.ai/packages/xvibe/src/test.ts`
-- XNode image starter tests: `/Users/tamirfridman/Documents/projects/xpell.ai/packages/xnode/src/test.ts`
+- Starter contract tests: `xpell-vibe-starter/server/src/test-starter-contract.ts`
+- XVibe tests: `packages/xvibe/src/test.ts`
+- XNode image starter tests: `packages/xnode/src/test.ts`
 
 Key starter contract coverage:
 - `run_metadata_tests`
@@ -365,20 +366,6 @@ Key XVibe starter coverage:
 Key XNode starter coverage:
 - `run_operations_starter_image_contract_tests`
 
-## Validation commands
-Skill validation:
+## Validation
 
-```bash
-python3 /Users/tamirfridman/.codex/skills/.system/skill-creator/scripts/quick_validate.py /Users/tamirfridman/.codex/skills/xpell-app-starter
-```
-
-Package/starter validation:
-
-```bash
-pnpm -C /Users/tamirfridman/Documents/projects/xpell.ai/packages/xvibe run build
-pnpm -C /Users/tamirfridman/Documents/projects/xpell.ai/packages/xvibe run test
-pnpm -C /Users/tamirfridman/Documents/projects/xpell.ai/packages/xnode run build
-pnpm -C /Users/tamirfridman/Documents/projects/xpell.ai/packages/xnode run test
-npm --prefix /Users/tamirfridman/Documents/projects/xpell.ai/xpell-vibe-starter/server run build
-npm --prefix /Users/tamirfridman/Documents/projects/xpell.ai/xpell-vibe-starter/server run test:starters
-```
+Run the [released-package starter check](../examples/npm-2.2.0/README.md#starter-and-storage-checks). In a source checkout run the owning manifest's build and starter tests. All workspace paths above are relative to the verified workspace root.

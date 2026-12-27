@@ -9,6 +9,8 @@ Use this skill with `$xagent` and `$xpell-contract`. Treat the current
 `xpell-agent` source and tests as authoritative for application-local plugin
 APIs; do not infer fields or infrastructure from this skill.
 
+Run the [2.2.0 optional plugin quickstart](../examples/npm-2.2.0/README.md#mock-agent-and-optional-plugin) for an explicit ADK registry, read-tool projection, valid and denied calls, and cleanup.
+
 ## Choose the composition boundary
 
 For independent packages such as XChat, read [packaged plugins](references/packaged.md)

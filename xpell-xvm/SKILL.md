@@ -1,15 +1,14 @@
 ---
-name: Xpell XVM Contract
-id: xpell-xvm
-version: 2.0.0
-updated: 2026-05-01
+name: xpell-xvm
 description: Xpell View Manager (XVM) contract covering both @xpell/node server-xvm persistence/realtime and @xpell/ui browser XVM/XVMClient navigation/bootstrap. Use for XVM app/view/flow storage, manifests, routes, region navigation, server-backed view loading, and realtime updates.
-requires:
-  - xpell-contract
-  - xpell-core
-  - xpell-node
-  - xpell-ui
+metadata:
+  version: "2.0.0"
+  source_updated: "2026-05-01"
 ---
+
+Related skills: [xpell-contract](../xpell-contract/SKILL.md), [xpell-core](../xpell-core/SKILL.md), [xpell-node](../xpell-node/SKILL.md), [xpell-ui](../xpell-ui/SKILL.md).
+
+For a released-package Viewer that fetches a ServerXVM view and navigates to a declared target, run the [native quickstart](../examples/npm-2.2.0/README.md#native-xnode-and-viewer). The skill ID is `xpell-xvm`; server commands still address `server-xvm`.
 
 ## 1) Applies to / Scope
 

@@ -99,45 +99,33 @@ This skill depends on the contracts from `xpell-contract` and `xpell-core`.
 - No direct UI-to-flow execution from XUIObject.
 - No raw DOM event payloads in flow triggers.
 - No public API changes without updating the package entrypoint and this skill's API map.
-## Minimal Examples
-Manual app bootstrap:
+## Minimal examples
+
+Start a [server-backed Viewer](../examples/npm-2.2.0/README.md#native-xnode-and-viewer) using the public browser package. For 2.2.0, bundle the browser entry with CSS and keep one Core runtime graph.
+
 ```ts
-import { _x, XUI, XVM } from "@xpell/ui";
-_x.loadModule(XUI);
-_x.loadModule(XVM);
-_x.start();
-await XVM.app({
-  _player: { _id: "xplayer", _set_as_main_player: true },
-  _containers: [{ _id: "region-main" }],
-  _regions: [{ _id: "main", _container_id: "region-main" }],
-  _views: {
-    home: {
-      _type: "view",
-      _id: "home",
-      _children: [
-        { _type: "label", _id: "title", _text: "Home" },
-        { _type: "button", _id: "next", _text: "Next", _on: { click: "xvm navigate _to:\"details\"" } }
-      ]
-    }
-  },
-  _start: { _view_id: "home", _region: "main" }
-});
-
-Declarative flow trigger:
-
-{
-  _type: "button",
-  _id: "submit-user",
-  _text: "Submit",
-  _flow: "submit-user-form",
-  _flow_event: "click"
-}
-
-Server-driven app bootstrap:
-
 import { XUIRuntime } from "@xpell/ui";
-const client = await XUIRuntime.loadApp({
-  app_id: "demo",
-  env: "default",
-  wormhole_url: "ws://localhost:3000/wh/v2"
+import "@xpell/ui/xui.css";
+
+await XUIRuntime.loadApp({
+  _app_id: "demo",
+  _env: "default",
+  _wormhole_url: `ws://${location.host}/wh/v2`,
+  _allow_edit: false,
 });
+```
+
+For the loopback example, the mounted host serves plain HTTP. Match the deployed page and transport scheme when serving elsewhere. Declare the target view and send a data-only navigation command:
+
+```json
+{
+  "_type": "button",
+  "_id": "show-details",
+  "_text": "Open details",
+  "_on": {
+    "click": { "_module": "xvm", "_op": "navigate", "_params": { "_to": "details" } }
+  }
+}
+```
+
+When writing to XData, pass a stable source with `_xd.set(key, value, { source: "component-id" })`. Bind data using the component's supported binding fields. For a text label, declare `_data_source` and an explicit `_on_data` nano-command such as `set-text-from-data`. For a flow button, use `_flow` with `_flow_event: "click"` and the [flow manager integration](../xflow-manager/SKILL.md).

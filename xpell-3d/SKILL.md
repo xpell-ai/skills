@@ -1,18 +1,17 @@
 ---
-name: Xpell 3D Contract
-id: xpell-3d
-version: 1.0.0
-updated: 2026-02-26
+name: xpell-3d
 description: >
   Spatial runtime layer for Xpell 2 built on three.js. Defines the @xpell/3d execution model,
   object/scene contracts, and integration rules with Xpell Core (XData2, XEM, Nano-Commands).
-requires:
-  - xpell-contract
-  - xpell-core
+metadata:
+  version: "1.0.0"
+  source_updated: "2026-02-26"
 ---
 
+Related skills: [xpell-contract](../xpell-contract/SKILL.md), [xpell-core](../xpell-core/SKILL.md).
+
 ## 1) Applies to / Scope
-- Package: `@xpell/3d` (`package.json` name `@xpell/3d`, version `2.0.0-alpha.1`).
+- Package: `@xpell/3d`, with browser qualification appropriate to the installed release. The original API map reflects the `2.0.0-alpha.1` source profile. For SDK 2.2.0, verify exports and render with a browser build.
 - Source scope scanned: `src/index.ts` and all modules under `src/X3D/`.
 - Build entrypoint: `src/index.ts` (via Vite lib build), runtime entry files emitted to `dist/index.js` and `dist/index.cjs`.
 

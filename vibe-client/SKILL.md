@@ -1,22 +1,20 @@
 ---
-name: VIBE Client Contract
-id: vibe-client
-version: 1.1.0
-updated: 2026-04-17
+name: vibe-client
 description: >
   Product skill for xpell-vibe-starter client (@xpell/ui). JSON-first XUI/XVM client for
   real-time app mutation. Uses Wormholes v2 through @xpell/ui, loads app structure from
   server-xvm, supports preview/apply flow, forbids JSX/frameworks/timers, and keeps UI
   state deterministic and data-first.
-requires:
-  - xpell-contract
-  - xpell-ui
-  - server-xvm
+metadata:
+  version: "1.1.0"
+  source_updated: "2026-04-17"
 ---
 
-# Applies on top of: xpell-contract + xpell-ui + server-xvm
+Related skills: [xpell-contract](../xpell-contract/SKILL.md), [xpell-ui](../xpell-ui/SKILL.md), [xpell-xvm](../xpell-xvm/SKILL.md).
 
 ## Purpose
+
+Use this project-specific profile when the owning Vibe Starter requires it. For a new standalone app or current XVibe package work, start with the [workflow catalog](../README.md).
 
 This skill defines the client-side contract for **xpell-vibe-starter**.
 

@@ -1,0 +1,11 @@
+{
+  "compilerOptions": {
+    "module": "NodeNext",
+    "target": "ES2022",
+    "rootDir": ".",
+    "outDir": "dist/js",
+    "strict": true,
+    "skipLibCheck": true
+  },
+  "include": ["client/**/*.mts", "server/**/*.mts", "plugins/**/*.mts"]
+}

@@ -30,7 +30,8 @@ loads them. The browser design below is a package-level example under review.
 - The trusted application attests _peers, registers dependencies first,
   sets explicit grants with setGrants, awaits start and checks availability.
   Use getContributions with registry readPolicy/actionPolicy when exposing
-  tools or actions. Call stop and dispose on shutdown. Honor the lifecycle
+  tools or actions. Bind a trusted read context, call `project(context)`
+  before `invoke`, and keep immediate authorization enabled. Call stop and dispose on shutdown. Honor the lifecycle
   abort signal. The registry executes trusted code in process. Keep clients
   and secrets inside host closures and authorize operations at execution.
 - The public registry has no browser mount hook. A host may mount a panel

@@ -1,20 +1,18 @@
 ---
-name: Xpell Connector Contract
-id: xpell-connector
-version: 1.1.0
-updated: 2026-03-15
+name: xpell-connector
 description: >
   Universal connector contract for the Xpell ecosystem.
   Defines how external systems are fetched, normalized, validated,
   and emitted into a strict ConnectorSyncEnvelope for XDB ingestion
   and downstream consumption by AIME and other Xpell runtimes.
-requires:
-  - xpell-contract
-  - xpell-core
-  - xpell-node
+metadata:
+  version: "1.1.0"
+  source_updated: "2026-03-15"
 ---
 
 # Purpose
+
+Related skills: [xpell-contract](../xpell-contract/SKILL.md), [xpell-core](../xpell-core/SKILL.md), [xpell-node](../xpell-node/SKILL.md).
 
 This skill defines the **universal connector contract** for the Xpell ecosystem.
 
@@ -24,7 +22,7 @@ A connector is responsible for:
 - validating that structure
 - emitting a valid `ConnectorSyncEnvelope`
 
-This is the only allowed format for ingesting external data into Xpell/XDB.
+Use this envelope in consumers that explicitly adopt the normalized ingestion contract. Verify the existing source family and target module before adding a connector. XAgent Channels and native EntityManager providers have their own contracts.
 
 ---
 

@@ -1,18 +1,14 @@
 ---
-name: Xpell Flow Manager Contract
-id: xpell-flow-manager
-version: 1.1.0
-updated: 2026-07-13
+name: xflow-manager
 description: Xpell Flow Manager contract for server flow execution and client flow triggering. Covers @xpell/node FlowManagerModule, @xpell/ui FlowManagerClient, XUI _flow fields, ServerXVM flow persistence, runtime references, XData outputs, and UI-triggered flow execution.
-requires:
-  - xpell-contract
-  - xpell-core
-  - xpell-node
-  - xpell-ui
-  - xpell-xvm
+metadata:
+  version: "1.1.0"
+  source_updated: "2026-07-13"
 ---
 
 # Xpell Flow Manager Contract
+
+Related skills: [xpell-contract](../xpell-contract/SKILL.md), [xpell-core](../xpell-core/SKILL.md), [xpell-node](../xpell-node/SKILL.md), [xpell-ui](../xpell-ui/SKILL.md), [xpell-xvm](../xpell-xvm/SKILL.md).
 
 Use this skill for Flow Manager architecture, flow JSON, UI-to-flow triggering, XData output handling, ServerXVM flow persistence, and XVibe flow-binding work.
 

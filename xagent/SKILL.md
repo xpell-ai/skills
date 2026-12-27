@@ -20,6 +20,10 @@ README files communicate intent but do not override source and tests. If this sk
 
 The current `/xpell-agent` is the application Starter. Inspect it for application orchestration, persistence, confirmation, and plugin contracts; it does not redefine package runtime APIs. Never copy the removed legacy implementation as architectural authority. For application-local product work, also use `$xagent-plugin`.
 
+## Start a new Agent from npm
+
+For a headless first turn on SDK 2.2.0, use [the mock Agent quickstart](../examples/npm-2.2.0/README.md#mock-agent-and-optional-plugin). Install matching `@xpell/agent` and `@xpell/node` releases. Import `createAgent`, `mockChannel`, and `mockTextModel` from `@xpell/agent/adk`, start the Agent, call `testTurn`, and always close it. Use a disposable loopback development profile. The released optional `/adk/host` entry is an experimental composition surface. Verify the selected release and use the Starter contract when adding a capability to an existing Starter.
+
 ## Current Package Boundary
 
 ```text
@@ -45,7 +49,7 @@ This is a conceptual layer sequence. Actual manifests matter: `@xpell/agent` pee
 
 1. `XAgent` is an `XModule` hosted and loaded by XNode. Do not create another Agent runtime around XNode.
 2. Channels are plain provider adapters owned by exactly one `XAgent`; they are not `XModule`s and have no global registry.
-3. Keep provider code out of `@xpell/agent` and persistence out of `@xpell/agent`.
+3. Keep provider implementations and product persistence outside the base XAgent module. Use the versioned opt-in ADK subpaths for their explicitly owned generic storage and registry contracts.
 4. External Channel ingress must use the bound `XChannelRuntime.receive()`, which injects `_channel_id` and calls `_x.execute` for `receive-message`.
 5. Provider input must never select or spoof `_channel_id`.
 6. Agent outbound delivery selects an owned Channel and calls `channel.send()` directly. Do not route Agent-to-Channel delivery through `_x.execute` or XEM.

@@ -1,21 +1,19 @@
 ---
-name: VIBE Server Contract
-id: vibe-server
-version: 1.1.0
-updated: 2026-04-17
+name: vibe-server
 description: >
   Product skill for xpell-vibe-starter server (xnode). Deterministic backend for
   real-time app mutation using server-xvm, minimal demo data, Wormholes v2, explicit
   persistence, and structured errors. This starter is intentionally NOT a SaaS platform.
-requires:
-  - xpell-contract
-  - xpell-node
-  - server-xvm
+metadata:
+  version: "1.1.0"
+  source_updated: "2026-04-17"
 ---
 
-# Applies on top of: xpell-contract + xpell-node + server-xvm
+Related skills: [xpell-contract](../xpell-contract/SKILL.md), [xpell-node](../xpell-node/SKILL.md), [xpell-xvm](../xpell-xvm/SKILL.md).
 
 ## Purpose
+
+Use this project-specific profile when the owning Vibe Starter requires it. For a new standalone app or current XVibe package work, start with the [workflow catalog](../README.md).
 
 This skill defines the server-side contract for the **xpell-vibe-starter** project.
 
@@ -249,4 +247,3 @@ Output format (when generating code)
 When generating starter code, prefer the smallest implementation that supports:
 
 prompt → preview → apply → persist
-

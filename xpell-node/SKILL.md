@@ -1,13 +1,12 @@
 ---
-name: Xpell Node (xnode) Contract
-id: xpell-node
-version: 2.0.0
-updated: 2026-05-01
+name: xpell-node
 description: Deterministic server runtime for Xpell 2. Provides module system integration, Wormholes v2 transport gateways, XDB persistence, ServerXVM apps/flows, XAI provider wiring, flow execution, and XSettings file-backed configuration.
-requires:
-  - xpell-contract
-  - xpell-core
+metadata:
+  version: "2.0.0"
+  source_updated: "2026-05-01"
 ---
+
+Related skills: [xpell-contract](../xpell-contract/SKILL.md), [xpell-core](../xpell-core/SKILL.md).
 
 ## 1) Applies to / Scope
 - Applies to `@xpell/node` runtime code under `src/`.
@@ -28,7 +27,7 @@ requires:
 - Default: use xnode canonical bootstrap (`XNode` / `XWebServer`) when available.
 - Exception: host-owned HTTP transport is allowed only when integrating into an existing server stack; this exception must be explicitly justified in project docs/PR.
 - Exception path MUST mount Wormholes v2 through xnode gateways (`createWormholesRestRouter` and `createWormholesWSServer`); do not hand-roll `/wh/v2` envelope handlers.
-- Non-negotiables for both default and exception paths:
+- For both paths, specify the app authorization policy and test ordinary and denied commands. A session ID is a transport identifier. Authentication and grants come from verified server context.
   - envelope validation is mandatory (`parseEnvelope`/`assertEnvelope` via xnode gateways),
   - server context injection is mandatory (`_wid`, `_sid`, route hints),
   - request allowlist enforcement is mandatory by policy (unknown in generic form; enforce via `_authorize_req` or equivalent gateway policy),
@@ -120,7 +119,7 @@ _exports: {
 
 ### Auth policy (production vs dev)
 - Production policy: `_require_auth` MUST be `true` for REST and WS gateways.
-- Current code fact: `XWebServer._installWormholesV2()` mounts gateways with `_require_auth: false`; treat this as a dev default, not production policy.
+- In SDK 2.2.0, built-in XWebServer mounts gateways with `_require_auth: false` and still installs authentication resolution and operation authorization. For example, anonymous `server-xvm.list-apps` is denied. Define admission for the application’s own operations before exposing it.
 - Dev mode may set `_require_auth: false` only with an explicit dev/local config flag and loud warning logs.
 - Session policy: after auth policy is enabled, `_sid` must be enforced for authenticated request flow.
 - Never treat missing `_sid` as authenticated.
@@ -130,7 +129,7 @@ _exports: {
 - Transport input is untrusted and must pass `parseEnvelope/assertEnvelope`.
 - Gateway auth policy:
   - `WHGatewayOptions._require_auth` defaults to `true` in gateway.
-  - `XWebServer._installWormholesV2()` currently installs gateway with `_require_auth: false` (dev default).
+  - Verify the installed profile’s `_auth` resolution, `_authorize_req`, and any coarse `_require_auth` flag together. Use the native protected-operation checks plus app-specific authorization.
   - Production deployments must override to `_require_auth: true`.
 - Optional authorization hook (`_authorize_req`) runs before `_x.execute`.
 - Modules do not receive raw transport objects (`req`, `res`, `WebSocket`); they receive command params/context fields.
@@ -209,25 +208,22 @@ _exports: {
 - No built-in redaction layer is present in xnode. Callers must avoid logging secrets/tokens.
 - Optional verbose transport message logging exists (`WH/WS` message slices when `_log_messages: true`).
 
-## 13) Minimal canonical bootstrap example
+## 13) Minimal native bootstrap
+
+Run the [XNode and Viewer quickstart](../examples/npm-2.2.0/README.md#native-xnode-and-viewer) for the complete 2.2.0 loopback check.
+
 ```ts
-import {
-  Settings, XWebServer, createWormholesRestRouter, createWormholesWSServer, whForbidden, whUnauthorized,
-} from "@xpell/node";
+import { XNode } from "@xpell/node";
 
-const web = new XWebServer();
-web.onSetup("./work");
-Settings.set("xweb", { ...Settings.get("xweb"), "enable-wormhole": false }); // replace dev default installer
-
-const ALLOW = new Set(["ping:ping"]);
-const authorize = (cmd: any, ctx: any) => {
-  // ctx is injected by gateway before _x.execute
-  if (!ctx?._sid) throw whUnauthorized("Missing _sid");
-  if (!ALLOW.has(`${cmd._module}:${cmd._op}`)) throw whForbidden("Op not allowlisted");
-};
-
-web.useRoutes((app) => app.use(createWormholesRestRouter({ _base_path: "/wh/v2", _require_auth: true, _authorize_req: authorize })));
-web.load();
-await web.start();
-createWormholesWSServer(web._web_server!, { _path: "/wh/v2", _require_auth: true, _authorize_req: authorize });
+const node = new XNode();
+await node.start({
+  _work_folder: workDirectory,
+  _host: "127.0.0.1",
+  _port: 0,
+  _web_settings: { "enable-ssl": false, "enable-wormhole": true },
+  _modules: [moduleInstance],
+});
+// Await node.stop() on shutdown.
 ```
+
+The example supplies a disposable work folder and synthetic module. For a separately bootstrapped static Viewer, open its explicit HTML path such as `/index.html`. The built-in `/` route in 2.2.0 resolves the configured default XVM app and can return 503 when that app is unavailable. Native XWebServer owns the listeners, Wormholes, and their cleanup. Configure the owning authentication policy before external exposure. The production profile requires configured XAuth credentials. Use tested route contributions and explicit cleanup when integrating with an existing host.

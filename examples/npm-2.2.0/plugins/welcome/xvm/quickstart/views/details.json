@@ -1,0 +1,7 @@
+{
+  "_id": "details",
+  "_type": "view",
+  "_children": [
+    { "_type": "h1", "_text": "Xpell details" }
+  ]
+}
