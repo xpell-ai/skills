@@ -1,20 +1,16 @@
 ---
-name: Xpell App Starter Contract
-id: xpell-app-starter
-version: 1.0.0
-updated: "2026-08-02"
+name: xpell-app-starter
 description: >
   Governs reusable Xpell application starter authoring and maintenance. Use when
   creating, modifying, validating, or adapting app starters, including starter
   manifests, semantic adaptation metadata, placeholders, assets, stable IDs,
   XUI composition, validation, and compatibility with ServerXVM and XVibe.
-requires:
-  - xpell-contract
-  - xpell-core
-  - xpell-ui
-  - xpell-node
-  - xpell-vibe
+metadata:
+  version: "1.0.0"
+  source_updated: "2026-08-02"
 ---
+
+Related skills: [xpell-contract](../xpell-contract/SKILL.md), [xpell-core](../xpell-core/SKILL.md), [xpell-ui](../xpell-ui/SKILL.md), [xpell-node](../xpell-node/SKILL.md), [xpell-vibe](../xpell-vibe/SKILL.md).
 
 ## 1) Applies to / Scope
 - Applies to reusable app starters under `system-xapps/app-starters/<starter-id>/`.
@@ -29,10 +25,10 @@ requires:
 - A starter is self-describing through metadata under `app.json -> _meta._starter`.
 - A starter is adaptable through declared object id lists and adaptation target ids, not through guessed CSS or visible text.
 - A starter must be independent of one final app domain. A Dashboard starter must not be shopping-list-specific, CRM-specific, scheduler-specific, or any other single domain.
-- Current starters are `Empty`/`empty` and `dashboard`.
+- The SDK 2.2.0 Node package ships `dashboard`. The separate Viewer/Starter source profile also documented `Empty`/`empty`. Verify each release payload before selecting an ID.
 
 ## 3) Starter folder and manifest contract
-Current folder shape:
+Example source-profile folder shape:
 
 ```text
 system-xapps/app-starters/
@@ -316,7 +312,7 @@ Current coverage locations are listed in `SKILL_API_MAP.md`. Required coverage f
 - canonical image object shape.
 
 ## 17) Canonical examples
-Empty starter:
+Empty starter (historical Starter source profile):
 - folder: `system-xapps/app-starters/Empty`
 - starter id: `empty`
 - entry view: `main`
@@ -325,7 +321,7 @@ Empty starter:
 - preserved id: `view-style-sheet`
 - no adaptation targets after copy in the server starter tests.
 
-Dashboard starter:
+Dashboard starter (available in the 2.2.0 Node package):
 - folder: `system-xapps/app-starters/dashboard`
 - starter id: `dashboard`
 - entry view: `main`
@@ -360,19 +356,9 @@ Do not encode these domains into Dashboard starter metadata.
 - Do not document proposed starter APIs as implemented behavior.
 
 ## 19) Validation commands
-Use the relevant command set for the files changed:
+Run the [packaged Dashboard starter check](../examples/npm-2.2.0/README.md#starter-and-storage-checks) for the npm profile. For a source change, inspect the scripts in the owning XVibe, XNode or Vibe Starter repository and run its build and starter tests from that checkout.
 
-```bash
-pnpm -C /Users/tamirfridman/Documents/projects/xpell.ai/packages/xvibe run build
-pnpm -C /Users/tamirfridman/Documents/projects/xpell.ai/packages/xvibe run test
-pnpm -C /Users/tamirfridman/Documents/projects/xpell.ai/packages/xnode run build
-pnpm -C /Users/tamirfridman/Documents/projects/xpell.ai/packages/xnode run test
-npm --prefix /Users/tamirfridman/Documents/projects/xpell.ai/xpell-vibe-starter/server run build
-npm --prefix /Users/tamirfridman/Documents/projects/xpell.ai/xpell-vibe-starter/server run test:starters
-python3 /Users/tamirfridman/.codex/skills/.system/skill-creator/scripts/quick_validate.py /Users/tamirfridman/.codex/skills/xpell-app-starter
-```
-
-Run skill validation whenever this skill changes. Run package/starter tests whenever starter contracts, runtime metadata, copy/load, placeholders, images, or adaptation behavior change.
+SDK 2.2.0 registers `XVibeModule` from `@xpell/vibe` explicitly for this command. Point `new XNode().start({ _system_xapps_path })` at the installed Node system-app root, then call `xvibe.create-app-from-starter` through `_x.execute` with `_starter_id: "dashboard"`, an explicit app ID, and environment. The [default lookup note](../examples/npm-2.2.0/README.md#dashboard-default-lookup) records the release behavior and proposed owning-package change.
 
 ## 20) Source truth
 If this skill and source disagree, follow source and update this skill plus companion files.

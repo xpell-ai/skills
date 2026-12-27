@@ -1,0 +1,24 @@
+{
+  "_id": "home",
+  "_type": "view",
+  "_children": [
+    { "_type": "h1", "_text": "Xpell Viewer quickstart" },
+    { "_type": "p", "_id": "gateway-status", "role": "status", "_text": "Waiting for Wormholes" },
+    {
+      "_type": "label",
+      "_id": "binding-status",
+      "_data_source": "quickstart.status",
+      "_text": "Waiting for data",
+      "_on_data": {
+        "_op": "set-text-from-data",
+        "_params": { "data": "$data", "map": { "bound": "Bound from XData" } }
+      }
+    },
+    {
+      "_type": "button",
+      "_id": "show-details",
+      "_text": "Open details",
+      "_on": { "click": { "_module": "xvm", "_op": "navigate", "_params": { "_to": "details" } } }
+    }
+  ]
+}

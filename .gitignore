@@ -114,3 +114,5 @@ public/
 package-lock.json
 .system/
 codex-primary-runtime/
+# Lock the public package-first quickstart
+!examples/npm-2.2.0/package-lock.json

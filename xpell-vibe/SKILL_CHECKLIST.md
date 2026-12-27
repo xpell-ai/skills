@@ -2,7 +2,7 @@
 
 Use this checklist before merging XVibe architecture, intent, artifact, structured editing, mutation-plan, conversation, or persistence changes.
 
-- [ ] Verified the relevant API against `packages/xnode/src/XVIBE/**`; no APIs or fields were inferred.
+- [ ] Verified the relevant API against `the owning XVibe package source and selected release declarations`; no APIs or fields were inferred.
 - [ ] `Current Truth` and `Recommendation` claims are separated and not mixed in the same unlabeled statement.
 - [ ] Architecture invariants in `SKILL.md` are preserved or explicitly updated with source-backed rationale.
 - [ ] No common failure pattern from `SKILL.md` was introduced.
@@ -64,5 +64,5 @@ Use this checklist before merging XVibe architecture, intent, artifact, structur
 - [ ] Generated module handling remains delegated to `module-creator`; XVibe does not directly compile/import/load generated XModules.
 - [ ] No hidden background loops, polling, or implicit persistence were introduced.
 - [ ] Final Codex report includes Unit tests, Pipeline tests, Persistence tests, Retry tests, Composition tests, and Build, with reasons for any category not run.
-- [ ] `packages/xnode/src/test.ts` was updated or checked for any changed processor order, ops, artifacts, structured edit behavior, mutation plans, persistence paths, or conversation behavior.
+- [ ] `packages/xvibe/src/test.ts` was updated or checked for any changed processor order, ops, artifacts, structured edit behavior, mutation plans, persistence paths, or conversation behavior.
 - [ ] `SKILL.md`, `SKILL_API_MAP.md`, and this checklist were updated when source behavior changed.

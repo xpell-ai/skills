@@ -19,7 +19,7 @@ This skill does not create new runtime APIs unless the user explicitly asks for 
 
 At the start of every task:
 
-1. Read `docs/xpell-module-contract.md`.
+1. Resolve the owning repository’s module contract through its AGENTS.md. In the Xpell development workspace see `packages/docs/xpell-module-contract.md`. In a standalone checkout, use the available owning source, exported API, and tests and report a missing contract path. The [package-first shared module](../examples/npm-2.2.0/README.md#native-xnode-and-viewer) shows both registration paths.
 2. Treat it as the normative source of truth for reusable module work.
 3. Inspect existing module/runtime code before changing files.
 4. Check whether the requested capability or operation already exists.

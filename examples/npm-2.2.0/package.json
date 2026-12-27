@@ -1,0 +1,29 @@
+{
+  "name": "xpell-package-first-examples",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": "^22.23.1"
+  },
+  "scripts": {
+    "build": "tsc && esbuild client/main.mts --bundle --format=esm --outfile=dist/browser/main.js",
+    "agent": "node dist/js/server/agent.mjs",
+    "start": "node dist/js/server/main.mjs",
+    "check:viewer": "node dist/js/server/check-viewer.mjs",
+    "check:starter": "node dist/js/server/check-starter.mjs",
+    "check:storage": "node dist/js/server/check-storage.mjs"
+  },
+  "dependencies": {
+    "@xpell/agent": "2.2.0",
+    "@xpell/core": "2.2.0",
+    "@xpell/node": "2.2.0",
+    "@xpell/ui": "2.2.0",
+    "@xpell/vibe": "2.2.0"
+  },
+  "devDependencies": {
+    "@types/node": "22.19.15",
+    "esbuild": "0.25.12",
+    "typescript": "5.9.3"
+  }
+}

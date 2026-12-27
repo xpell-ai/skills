@@ -1,5 +1,7 @@
 # XVibe API Map (Code-Derived)
 
+This map preserves the historical Node 2.0.4 source snapshot. For SDK 2.2.0, verify exact APIs in the published `@xpell/vibe` declarations and owning XVibe source.
+
 Source snapshot inspected:
 
 - `packages/xnode/src/XVIBE/**`

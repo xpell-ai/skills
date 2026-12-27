@@ -39,10 +39,12 @@ $aime-collaboration What are our open tasks in [task repository]?
 ```
 
 ```text
-$aime-collaboration Execute [Issue URL] according to its acceptance criteria and report the handoff to that Issue.
+[Issue URL]
 ```
 
-For a safe onboarding check, each developer independently runs:
+Use the Issue link alone when the authorized workflow calls for it. In a fresh runtime, verify the exact skill file and referenced sources actually opened. Record manual selection separately if an implicit invocation missed.
+
+For a safe onboarding check of explicit invocation, each developer independently runs:
 
 ```text
 $aime-collaboration Read [pilot Issue URL], resolve the current approved policy authority, and read the complete policy from that source. Report the current owner, executor, status evidence, unmet acceptance criteria and next action. Read only: do not claim, comment, relabel, dispatch a workflow or close it.

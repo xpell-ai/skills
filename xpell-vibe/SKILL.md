@@ -1,11 +1,11 @@
 ---
 name: xpell-vibe
-description: XVibe engineering contract for @xpell/node. Use when working on XVibe architecture, terminology, processor ordering, execution pipeline, artifacts, structured editing, mutation plans, conversation state, runtime capability awareness, or persistence boundaries under packages/xnode/src/XVIBE. Source-derived only; do not use for implementation advice unless explicitly requested.
+description: XVibe engineering contract for @xpell/vibe. Use when working on XVibe architecture, terminology, processor ordering, execution pipeline, artifacts, structured editing, mutation plans, conversation state, runtime capability awareness, or persistence boundaries under the XVibe package. Source-derived only; do not use for implementation advice unless explicitly requested.
 ---
 
 # Xpell VIBE Contract
 
-Apply this contract when generating, reviewing, or documenting XVibe behavior in `@xpell/node`.
+Apply this contract when generating, reviewing, or documenting XVibe behavior in `@xpell/vibe`.
 
 Requires:
 
@@ -65,14 +65,14 @@ Follow this order and use the documented log families in `SKILL_API_MAP.md`:
 
 ## 1) Applies to / Scope
 
-- Applies to `packages/xnode/src/XVIBE/**`.
+- Applies to `packages/xvibe/src/XVIBE/**`.
 - Applies to `XVibeModule`, `XVibeIntentEngine`, processors, structured editing, conversation state, runtime context, capability registries, artifact execution, execution graph planning/execution, and run archives.
-- Applies to code reachable through `@xpell/node` top-level XVIBE exports.
+- Applies to code reachable through `@xpell/vibe` public XVIBE exports.
 - Keep this file as the compact contract. Load `SKILL_API_MAP.md` for exact source symbols and `SKILL_CHECKLIST.md` before merge/review.
 
 ## 2) Core identity
 
-XVibe is a server-side Xpell generation and intent orchestration layer inside `@xpell/node`.
+XVibe is a server-side Xpell generation and intent orchestration layer in `@xpell/vibe` for SDK 2.2.0.
 
 It provides:
 
@@ -94,10 +94,10 @@ It is not:
 
 ## 3) Public surface
 
-- Package root `packages/xnode/src/index.ts` re-exports `./XVIBE/index.js`.
+- For SDK 2.2.0, use the public `@xpell/vibe` or `@xpell/vibe/XVIBE` entry point. Use the owning XNode package for hosting and native gateways.
 - XVIBE root exports include `XVibeModule`, `XVibePlanner`, `VibeOutputParser`, `VibeKnowledgeSelector`, `VibeIntentPlanner`, `VibeBehaviorPlanner`, `VibePromptBuilder` helpers, `XVibeCapabilityRegistry`, capability types, behavior/runtime asset types, and all `XVibeTypes`.
 - `XVibeModule._name` is `xvibe`.
-- `XVibeModule._skill` is a server-module API skill requiring `xmodule`, `xai`, `server-xvm`, and `module-creator`.
+- `XVibeModule._skill` describes runtime API dependencies, including `xmodule`, `xai`, `server-xvm`, and `module-creator`.
 
 ## 4) Module command surface
 
@@ -489,7 +489,7 @@ Codex implementation report:
 
 If this skill and source disagree, follow source and update:
 
-- `packages/xnode/src/XVIBE/**`
+- `packages/xvibe/src/XVIBE/**`
 - `packages/xnode/src/test.ts`
 - `SKILL.md`
 - `SKILL_API_MAP.md`

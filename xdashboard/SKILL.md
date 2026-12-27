@@ -1,18 +1,16 @@
 ---
-name: XDashboard Contract
-id: xdashboard
-version: 1.3.0
-updated: 2026-08-10
+name: xdashboard
 description: >
   Dashboard UI object pack for Xpell UI. Use this skill when generating or
   editing XUI JSON views that should use @xpell/xdashboard semantic objects,
   including dashboards, record galleries/card grids, and admin consoles such
   as the Xpell Dev Console.
-requires:
-  - xpell-contract
-  - xpell-core
-  - xpell-ui
+metadata:
+  version: "1.3.0"
+  source_updated: "2026-08-10"
 ---
+
+Related skills: [xpell-contract](../xpell-contract/SKILL.md), [xpell-core](../xpell-core/SKILL.md), [xpell-ui](../xpell-ui/SKILL.md).
 
 ## Applies To / Scope
 - Package: `@xpell/xdashboard`.

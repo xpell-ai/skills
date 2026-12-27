@@ -5,11 +5,11 @@ description: Prepare, qualify, and run authorized Xpell application releases. Us
 
 # Xpell Deploy
 
-Read the owning application's deployment contract and current release record. For Router-specific runtime, store, and accounting checks, use the [XAI Router release and rollback reference](https://github.com/xpell-ai/skills/blob/main/xai-router/references/release-and-rollback.md). Resolve current collaboration authority for shared Issues through [AIME Collaboration](https://github.com/xpell-ai/skills/blob/main/aime-collaboration/SKILL.md).
+Read the owning application's deployment contract and current release record. For Router-specific runtime, store, and accounting checks, use the [XAI Router release and rollback reference](../xai-router/references/release-and-rollback.md). Resolve current collaboration authority for shared Issues through [AIME Collaboration](../aime-collaboration/SKILL.md).
 
 ## Establish the release
 
-- Identify the intended production or test mode. Inspect the exact entrypoint, command, profile, and precedence of flags and environment. A provider-disarmed fixture can qualify startup safely. Ordinary release parity needs its own evidence for the supported provider and admission configuration.
+- Identify the intended production or test mode. Inspect the exact entrypoint, command, profile, and precedence of flags and environment. A provider-disarmed fixture can qualify startup safely. Verify operational profiles separately for provider and admission parity. Keep fixture-only caps and cutoff dates in fixture profiles. Preserve documented provider ceilings, authorization, accounting, and financial reconciliation safeguards.
 - Record source commit and tree, dependency locks or sealed inputs, build recipe, image platform, OCI manifest and config digests, and archive checksum when using an archive. Verify the seal before import and the resolved image identity on the target before use. Reuse an already sealed, verified image when the approved change affects only deployment metadata.
 - Compare effective predecessor and candidate settings for store, network, ingress, identity, security options, resources, restart policy, and supported app mode. Prefer the owning release spec. Separate deliberate overrides from values the engine populated at runtime. Keep credentials in existing custody and record setting names and parity results.
 

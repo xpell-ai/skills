@@ -8,7 +8,7 @@ description: Use when integrating, customizing, or qualifying the native XChat p
 Use the selected XChat checkout or installed package as the source of truth.
 Verify its manifest exports, browser adapter declarations, and published peer
 versions before writing a consumer. The examples here use XChat 0.1.0 and
-Xpell 2.2.0.
+Xpell 2.2.0. Verify the registry before an npm install. When the package name/version is unavailable there, use the owning source or an approved packed artifact.
 
 - Read [integration and consumer checks](references/integration.md) for workspace
   linking, tarball installation, opt-in ADK registration, and a neutral browser

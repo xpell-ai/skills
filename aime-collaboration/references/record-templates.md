@@ -15,6 +15,9 @@ Adapt these fields to the task. Omit irrelevant fields; replace bracketed prompt
 - Dependencies: [linked Issues or explicitly verified none; unknown if not checked]
 - Sources: [Drive SOT and owning repository links]
 
+## Required Skills
+[List applicable canonical IDs, task relevance and owning repository/source or release references. If none applies, give the task-specific reason.]
+
 ## Acceptance criteria
 - [ ] [Observable outcome and how it will be verified]
 
@@ -31,6 +34,7 @@ CLAIM | executor: [type/session] | owner: [accountable human]
 Scope: [authorized work and relevant acceptance criteria]
 Starting branch/workspace: [repository, base revision, branch or no-code]
 Next update: [meaningful milestone or agreed time]
+Skills evidence: [IDs, observed revision or digest, discovery or explicit opening, relevant source/AGENTS reference, actual use or scoped gap]
 Issue labels: [observed values or exact change]
 Project sync: [verified run/target evidence, or unverified]
 ```
@@ -40,6 +44,7 @@ Project sync: [verified run/target evidence, or unverified]
 ```text
 PROGRESS / BLOCKED | executor: [type/session] | owner: [human]
 Completed/evidence: [facts and links]
+Skills evidence: [new applicable skills and observed reads/use, or missing/stale/conflicting guidance and affected work]
 Remaining/impact: [work and blocker]
 Required decision/access: [specific requirement, without credentials]
 Next actor/action: [who does exactly what]
