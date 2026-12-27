@@ -14,6 +14,12 @@ Read the owning application's deployment contract and current release record. Fo
 - Stage uses its own workload, private ingress, store, settings, credentials and finite resource limits. Keep external dispatch disabled. Test isolation and unauthorized access using synthetic fixtures, including rejection of cross-environment data or credentials. On a shared host, verify peer-service health and headroom first and after the change.
 - For an approved browser hostname, use the [authenticated Stage browser access contract](references/stage-browser-access.md). Verify the edge, the private origin, and the application session independently.
 
+## Verify remote release source
+
+- Before building a Stage or Production release, verify the application and every source-built dependency against the [remote source check](references/release-source.md). Require the approved repository, visibility, Git ref, exact commit and tree, and an independent authenticated readback showing that a release reviewer can retrieve the objects from that ref. A reviewed and owner-approved branch can serve Stage before it merges to main.
+- Require clean committed source, record separately manifested generated inputs, and bind dependency locks, build inputs and artifact digests in an immutable release receipt. Stop on uncommitted source, an unpushed or unreadable commit, a ref or tree mismatch, or incomplete inputs. A local seal does not satisfy source verification.
+- Repeat the remote readback and verify the actual artifact against its build receipt before deployment. For retained artifacts and rollback, use the existing approved recovery contract and exact predecessor evidence. Record any source provenance gap and follow the approved incident decision path if it affects recovery.
+
 ## Establish the release
 
 - Identify the intended production or test mode. Inspect the exact entrypoint, command, profile, and precedence of flags and environment. A provider-disarmed fixture can qualify startup safely. Ordinary release parity needs its own evidence for the supported provider and admission configuration.
