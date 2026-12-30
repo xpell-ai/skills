@@ -11,7 +11,19 @@ For a shared task, use `$aime-collaboration` to resolve current policy, scope, o
 
 When authorized Knowledge is accessible, start with `projects/xai-router/CURRENT.md` and follow its evidence to current source, runbooks, and live task records. Use `CAPABILITIES.md` for audited coverage and `DECISIONS.md` for decision status.
 
-Verify the target revision, launcher, storage profile, and UI surface before applying a procedure. Record what the current source shows, what the selected runtime proves, and when any historical observation was made.
+For development, resolve the current owner-approved baseline from the authorized
+task and the owning repository's development guide. Verify the source commit
+and tree, resolved lock and SDK/provider artifacts, launcher, storage profile,
+and UI surface. Treat Development, Stage, Production and published SDK
+releases as separate targets. Report a missing private input or admission error
+before startup.
+
+Read the baseline's native XWebServer, tracked startup, writer fencing and
+recovery contracts. Verify the PostgreSQL engine version and Router schema
+revision separately. Preserve financial reconciliation and historical SQLite
+recovery. For onboarding, use the supported XUI/XVM navigation path and verify
+the actual loaded runtime. Record password, Google and PayPal Sandbox evidence
+for the profile that exercised each path.
 
 Keep verification offline and use disposable fixtures by default. Paid dispatch, live service changes, financial mutations, and release activation each require authorization covering that action and target.
 

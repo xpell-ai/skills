@@ -21,7 +21,11 @@ Related skills: [xpell-contract](../xpell-contract/SKILL.md), [xpell-core](../xp
 - xnode also exposes transport primitives (`createWormholesRestRouter`, `createWormholesWSServer`) for host-owned servers.
 - xnode includes server-side app/view/flow persistence (`ServerXVMModule`), AI provider dispatch (`XAI`), and flow execution (`FlowManagerModule`, boot-loaded but not exported).
 - xnode is not a UI runtime and does not expose DOM/browser APIs.
-- xnode does not persist through XData; persistence is explicit in file/SQLite stores.
+- XNode supports multiple persistence providers. Verify the selected SDK's enabled
+  adapters and the owning application's provider and schema requirements.
+  An application's PostgreSQL-only profile leaves the SDK's other providers
+  and historical recovery paths available where supported.
+- XNode persistence goes through explicit stores and adapters.
 
 ### Transport ownership policy (default vs exception)
 - Default: use xnode canonical bootstrap (`XNode` / `XWebServer`) when available.
@@ -33,6 +37,10 @@ Related skills: [xpell-contract](../xpell-contract/SKILL.md), [xpell-core](../xp
   - request allowlist enforcement is mandatory by policy (unknown in generic form; enforce via `_authorize_req` or equivalent gateway policy),
   - external REQ execution must route only through `_x.execute`.
 - Do not re-implement `GET /wh/v2/hello` and `POST /wh/v2/call` when xnode bootstrap already mounts Wormholes v2.
+- For deferred native startup or a contributed upgrade handler, verify the
+  exact package's declarations, implementation and launch profile. A draft
+  source build requires its verified source tree, lock and artifact. Use the
+  owning release record to determine which package publishes the API.
 
 ## 3) Public API overview
 - Package manifest has no `exports` map. Public surface is the top-level entrypoint:
@@ -169,7 +177,7 @@ _exports: {
 - Persistence is explicit and adapter-driven, not XData-driven.
 - Persistent stores in current code:
   - XSettings JSON file.
-  - XDB FS/SQLite storage layers.
+  - XDB through the initialized storage adapter.
   - ServerXVM persisted apps/views/flows under `<work_folder>/xvm/apps/<env>/<app_id>/`.
 - Writes are synchronous file writes in several components (`XSettings`, `XWebServer` setup copy, ServerXVM persistence, FS adapter writes).
 - No hidden persistence mirror to `_xd` is implemented in xnode runtime code.
