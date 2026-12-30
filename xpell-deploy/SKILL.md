@@ -1,28 +1,27 @@
 ---
 name: xpell-deploy
-description: Prepare, qualify, and run authorized Xpell application releases. Use for OCI packaging, predecessor parity, deployment rehearsal, cutover, readiness, rollback, or a release handoff.
+description: Build, deploy, verify, and roll back Xpell applications using the documented Development, Stage, and Production profiles.
 ---
 
 # Xpell Deploy
 
-Read the owning application's deployment contract and current release record. For Router-specific runtime, store, and accounting checks, use the [XAI Router release and rollback reference](../xai-router/references/release-and-rollback.md). Resolve current collaboration authority for shared Issues through [AIME Collaboration](../aime-collaboration/SKILL.md).
+Read the application's deployment contract and current release record. Follow [AIME Collaboration](../aime-collaboration/SKILL.md) for shared tasks and the [Router release and rollback guide](../xai-router/references/release-and-rollback.md) for Router. Use the existing launcher, target profile, and credential custody.
 
-## Establish the release
+## Choose the deployment profile
 
-- Identify the intended production or test mode. Inspect the exact entrypoint, command, profile, and precedence of flags and environment. A provider-disarmed fixture can qualify startup safely. Verify operational profiles separately for provider and admission parity. Keep fixture-only caps and cutoff dates in fixture profiles. Preserve documented provider ceilings, authorization, accounting, and financial reconciliation safeguards.
-- Record source commit and tree, dependency locks or sealed inputs, build recipe, image platform, OCI manifest and config digests, and archive checksum when using an archive. Verify the seal before import and the resolved image identity on the target before use. Reuse an already sealed, verified image when the approved change affects only deployment metadata.
-- Compare effective predecessor and candidate settings for store, network, ingress, identity, security options, resources, restart policy, and supported app mode. Prefer the owning release spec. Separate deliberate overrides from values the engine populated at runtime. Keep credentials in existing custody and record setting names and parity results.
+- **Development.** Build and run the intended checkout with its supported local profile. Reuse the designated development instance and keep its state separate from hosted environments.
+- **Routine Stage.** Identify the exact candidate, intended Stage target, and running predecessor. Record the commit and any included local changes. Build or package once, or reuse the verified artifact when it already matches. Verify the resolved artifact and target before replacing the intended service. Retain the predecessor and a compatible release rollback. Use the existing store, identity, ingress, and security settings. Run a focused readiness, authorized access, and application smoke check. Reuse relevant qualification and recovery evidence.
+- **Production.** Require explicit authorization for the target and action. Scope checks and recovery evidence to the change and the owning contract. Verify the exact artifact, effective configuration, affected dependencies, and predecessor compatibility.
 
-## Qualify the create and cutover path
+## Match the checks to the change
 
-- Rehearse the exact create specification with the exact image and equivalent isolated topology. Use disposable stores and synthetic providers where needed. Capture the original sanitized error, demonstrate the narrow correction, and verify that the resulting effective settings and readiness match expectations. A container joining a proxy container's network namespace inherits its hostname. Replaying the inspected hostname as an explicit override can cause Docker to reject the create request. See the [synthetic Docker example](references/docker-create-example.md).
-- When the approved contract supports a stopped pre-create, verify it on the target before drain. Confirm the candidate is stopped, the original sole writer is still active, and host bindings match the approved spec. A successful create proves configuration acceptance. Boot and state compatibility require separate evidence.
-- Verify who authorized the target, exact artifact and action, operator, attended window, stop conditions, and rollback. A scoped conditional GO can cover a cutover after its named checks pass. Resolve any new material mismatch or unmet prerequisite before mutating live service. Treat protected recovery and paid provider tests as separate authorizations.
+- Compare the effective settings and affected contracts. Check store, network, ingress, identity, security, resources, restart policy, and provider or financial controls where the change touches them. Distinguish configuration inputs from values the platform fills in. Keep synthetic restrictions in test profiles.
+- Add targeted compatibility, rehearsal, backup, or restore checks when a change affects schema, persisted state or store bindings, security, financial integrity, infrastructure, or another material risk. Apply mandatory checks from the owning contract. Reuse evidence that covers the same inputs and risk. For a new container topology, see the [Docker create example](references/docker-create-example.md).
+- For OCI releases, verify the artifact identity and target platform using the owning build and import process. Record the manifest or resolved image digest and any required archive checksum. Keep credentials and live state out of Git, build contexts, and handoffs. Resolve real admission or compatibility failures at the owning boundary before cutover.
 
-## Transition or roll back
+## Replace, verify, and recover
 
-1. Capture a fresh verified predecessor baseline. Drain the scoped ingress and wait for the new proxy state and in-flight work to settle. Quiesce the intended writer and verify its processes, lock and database handles are released.
-2. Create a cold checkpoint of the affected store and relevant configuration, including any database sidecars and binding markers. Keep the backup in protected custody. Verify the inventory, checksums, database integrity, and a compatible restore on an isolated copy before starting a replacement against the live store. Include startup writes in the rollback assessment.
-3. Start the exact approved candidate. Verify fresh readiness after its current start, a single intended writer, effective bindings and protected state. Use non-billable ingress, assets, authentication and admission readback where applicable. Restore the original ingress configuration and verify it has converged. Record actual provider acceptance separately if authorized and exercised.
-4. On failure, preserve the sanitized diagnostic and durable state. Use the approved rollback once its compatibility, writer fencing and accounting checks pass. An earlier checkpoint can omit durable effects. Resolve any such effects before a data restore, and verify fresh predecessor readiness and ingress before calling rollback complete.
-5. Close temporary access, verify revocation where used, remove disposable copies, and retain the required rollback artifacts. Return one handoff with exact running or retained identity, checks and limitations, state readback, any rollback, and the next unresolved decision.
+1. Stop only the intended writer and confirm it has released the relevant store and listener. Follow the profile's ingress procedure and preserve other services.
+2. Start the verified candidate using its supported launcher. Confirm readiness from this start, one intended writer, authenticated access, and the expected application behavior. Use non-billable checks unless paid tests are separately authorized.
+3. On failure, preserve the diagnostic and stop the candidate. Restart the retained predecessor when it is compatible with current state and has exclusive writer access. Data restoration is a separate operation. Review durable effects and follow the owning recovery procedure before restoring an older checkpoint.
+4. Record the running or retained release, target, elapsed time, smoke results, rollback path, and residual limits. Close temporary access used for the work.

@@ -1,19 +1,21 @@
 # Release and rollback
 
-## Prepare and qualify
+Follow the [Xpell deployment profiles](../../xpell-deploy/SKILL.md) and the selected Router launcher and store runbook.
 
-1. Identify the exact approved source revision, profile, artifact digest and inventory, predecessor, runtime/platform/ABI, and store compatibility. Follow that profile's verifier and runbook. Matching version labels, a linked workspace build, or an older receipt cannot substitute for verified bytes and platform evidence. The registry build uses a generated allowlisted context. Keep the repository root and live work out of Docker context.
-2. Rehearse admission, restart and rollback on disposable or expressly approved copies with live dispatch disarmed. Record separate artifact, native, reconciliation and Console results. A missing trusted input blocks that lane. Preserve earlier failed attempts and the scope of any subsequent pass.
+## Development and routine Stage
 
-## Before authorized activation
+- In Development, build and run the intended checkout with its supported local launcher. Use isolated stores and synthetic providers for fixtures.
+- For a routine Stage replacement, identify the exact candidate and Stage profile, including the entrypoint, lock or sealed inputs, artifact digest, and native runtime/platform. Verify that the profile supports the candidate, current store, TLS, identity and ingress. Use the owning build recipe and its allowlisted context. Build once or reuse matching evidence and artifacts.
+- Retain the working Stage predecessor and its configuration. Stop only the current Router writer, verify it released the store, and start the candidate using the existing launcher. Check fresh readiness, the intended store and single writer, authorized sign-in and Console access, and affected protected app routes. Observe application behavior through ordinary non-billable checks. Keep existing authorization, accounting and approved provider limits. If the release cannot enforce the approved provider policy, leave paid dispatch disarmed and record the mismatch.
 
-3. Confirm the exact scope, target and launch mechanism. Stop only the approved writer. Verify host-level quiescence and keep other services available. Capture a verified cold whole-work backup with database and present WAL/SHM, markers, lock state, relevant config/view state and exact prior release provenance. Keep it private and verify its inventory and integrity. If the profile binds filesystem identity, preserve the original store's required path and inode bindings for rollback or rehearse the runbook's approved rebinding before activation.
-4. Start only the approved artifact using its documented launcher. Ordinary startup can write ownership and reconciliation state. Check a single intended listener, readiness, authenticated account and Console access, and read-back of store identity, history, ledger, holds and catalog as applicable. Stop on divergence. Record sanitized evidence.
+## Material changes and Production
 
-## On activation failure
+Use risk-based checks for explicitly authorized Production releases and material changes in any environment. Assess schema and startup writes, store bindings and writer epochs, authorization, injected credentials, provider admission, and ledger or settlement as applicable. Reuse relevant qualification evidence. Follow any stricter launcher or store requirements for rehearsal, protected checkpoints and recovery verification. For SQLite, account for present WAL/SHM files and any required physical identity. For changed PostgreSQL compatibility, verify roles, TLS, writer fencing, schema and recovery using the owning runbook. Use disposable stores and synthetic providers for targeted checks.
 
-5. Stop the candidate and retain the store, evidence, prior release and backup. Verify predecessor compatibility and compare durable effects before any rollback. A release rollback and a data restore are different operations. Rehearse the exact approved rollback on a copy. If committed effects, ownership epochs, bindings, or supported terminal states differ, preserve both states and escalate. Never overwrite the active database, hand-edit signed markers, remove a lock to force entry, or rewind fencing counters as a routine rollback.
+## Recovery
 
-**Historical lesson.** Device metadata drift was reproduced with an unchanged logical store. It did not prove the cause of a host incident or establish rollback freshness. Follow the selected launcher’s documented admission and maintenance rules when physical identity changes.
+A release rollback restarts a compatible predecessor against the current store after the candidate has released it. Verify current bindings, durable effects, and fresh predecessor readiness. Preserve financial history and unresolved holds. A data restore replaces state and requires a separate, approved recovery procedure that reconciles effects since the checkpoint. Preserve both states when compatibility is uncertain, and keep runtime admission checks, signed bindings and fencing intact.
+
+**Historical lesson.** Device metadata drift was reproduced with an unchanged logical store. It did not establish rollback freshness. Follow the selected launcher’s documented admission and maintenance rules when physical identity changes.
 
 Sources in Router: `docs/release-composition-rc1.md`, `build/npm-only/README.md`, `docs/sqlite-backup-restore-r4a.md`, `docs/sqlite-rollback-preflight-gemini35.md`, `server/src/runtime/RouterWriterOwnership.ts`, and `server/src/candidate/ReleaseRuntime.ts`. Treat dated installation and qualification reports as historical evidence.
