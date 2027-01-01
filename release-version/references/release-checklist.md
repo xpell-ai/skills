@@ -11,7 +11,7 @@ This is a **generic template**. The active team's SOP and owner approval decide 
 | Eligibility | public/private; npm write access; 2FA/publisher policy evidence (verified vs unverified); license |
 | Artifact | immutable file path, SHA256, SHA512, packed manifest, files/exports/types/assets, secret scan |
 | Dependencies | all internal edges, resolved publish versions; no unresolved local workspace/file/link protocols |
-| Publication | batch/order; exact `npm publish` scope/flags; approved custom tag; expected first-publish behavior |
+| Publication | batch/order; approved publisher or workflow and its exact inputs; approved custom tag; expected first-publish behavior |
 | Verification | CLI upload result; direct registry metadata; downloaded archive bytes; final tags; clean consumer profile |
 | Recovery | original failure receipts; classified actual registry state; next human decision/stop condition |
 
@@ -47,14 +47,14 @@ This is a **generic template**. The active team's SOP and owner approval decide 
 - [ ] PRs or owned source edits separately approved.
 - [ ] Commits, merges, trees, source diffs and preserved dirty work verified.
 - [ ] Exact publish commands, expected tags and failure modes reviewed.
-- [ ] **New approval required before any public registry write.**
+- [ ] **Verify exact owner approval before any public registry write. Reuse an existing approval when the adopted policy permits it and its scope still matches.**
 
 ### 5. Per-package npm release
 - [ ] Re-read owner scope and mutable live prerequisites before writing.
 - [ ] Version still absent, unchanged pre-existing tags, correct identity/permissions/2FA.
 - [ ] Exact sealed archive file and checksums unchanged; correct dependency order.
 - [ ] One authorized publication attempt; no hidden rebuild or workspace publish.
-- [ ] Private human completes native passkey/OTP; no token/OTP copied to logs.
+- [ ] Use the approved trusted publisher where configured. When the approved mechanism requires a native passkey or OTP, the human completes that step privately. Keep credentials out of logs.
 - [ ] Distinct states: upload result, registry metadata/integrity/tag readback, consumer validation.
 - [ ] For new packages, public ACL/policy and actual first-publish `latest`/placeholder checked.
 - [ ] Fresh registry-only prefix consumer with exact versions and empty cache passes.

@@ -1,6 +1,6 @@
 # Install and invoke release-version
 
-The skill is a **public, reusable procedure**. It does not grant npm, GitHub, Drive, cloud or other credentials and is not the organization's policy source. The active human owner must grant distinct approvals before publication, tag promotion, Git tags/releases and deployment.
+The skill is a **public, reusable procedure**. It does not grant npm, GitHub, Drive, cloud or other credentials and is not the organization's policy source. Verify explicit owner approval for publication, tag promotion, Git tags/releases and deployment. The adopted policy determines which decisions must be separate. An existing approval applies only to the exact actions, inputs and limits it covers.
 
 ## Review source and install
 
