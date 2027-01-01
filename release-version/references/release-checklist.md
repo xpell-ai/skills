@@ -49,7 +49,15 @@ This is a **generic template**. The active team's SOP and owner approval decide 
 - [ ] Exact publish commands, expected tags and failure modes reviewed.
 - [ ] **Verify exact owner approval before any public registry write. Reuse an existing approval when the adopted policy permits it and its scope still matches.**
 
-### 5. Per-package npm release
+### 5. Publisher and first-publication checks
+
+- [ ] For each existing package, compare the live [npm trust list](https://docs.npmjs.com/cli/v12/commands/npm-trust/) with the exact repository, workflow filename, environment and requested operation. A settings read may require human 2FA. Record any unavailable reads. Previous successful runs establish historical evidence only.
+- [ ] Verify the protected ref, workflow permissions, runner, pinned release inputs and custody access. Dry-run the coordinator with dispatch disabled. Check every package against its worker, especially when several packages share a repository. Stop for approval before changing workflow settings, transferring archives or switching publication methods.
+- [ ] For a new name, verify scope ownership, authenticated absence, collaborator records and pending stages. npm requires an existing package for trust configuration. A sibling package's trust does not cover the new name.
+- [ ] When approved, [npm staged publishing](https://docs.npmjs.com/staged-publishing/) can create the package with a public `0.0.0-stage` placeholder. A holding dist-tag alone does not stage a package. Confirm public exposure and automatic tag outcomes before submitting the sealed archive. A staged version reserves its number. Never dispatch a second publish for that version.
+- [ ] Compare the downloaded stage bytes, integrity, name, version, tag and publisher with the approved inputs. The maintainer approves on npm with 2FA. Use a batch only if available and the release policy explicitly permits publishing that entire set before individual readback. Require separate proof for each result and stop on partial or ambiguous outcomes.
+
+### 5a. Per-package npm release
 - [ ] Re-read owner scope and mutable live prerequisites before writing.
 - [ ] Version still absent, unchanged pre-existing tags, correct identity/permissions/2FA.
 - [ ] Exact sealed archive file and checksums unchanged; correct dependency order.
